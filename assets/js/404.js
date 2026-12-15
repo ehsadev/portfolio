@@ -8,10 +8,10 @@
   var PH={en:["404 — this page isn't here.","I searched my whole context window. Page not found.","Retrieval returned 0 results for this URL.","Error 404: route not found in training data.","Page not found. Want me to try rephrasing the URL?","I checked twice. Same answer: not found.","No such page — and I'm not hallucinating this time.","Beam search finished: 0 candidates for this page.","Even with a million tokens of context, I can't find it.","Confidence that this page exists: 0.00.","This page got lost in the latent space.","I'd love to help, but this URL leads nowhere.","Tool call failed: page_not_found.","Temperature 0, same result: 404.","Reasoning complete. Conclusion: it's missing.","Checked the index, the cache and my memory. Nothing."],
           fa:["۴۰۴ — این صفحه اینجا نیست.","کل پنجره‌ی زمینه‌ام را گشتم. صفحه پیدا نشد.","بازیابی برای این آدرس صفر نتیجه برگرداند.","خطای ۴۰۴: این مسیر در داده‌های آموزشی وجود ندارد.","صفحه پیدا نشد. بگذارید آدرس را بازنویسی کنم؟","دو بار چک کردم. همان جواب: پیدا نشد.","چنین صفحه‌ای نیست — و این بار توهم نمی‌زنم.","جستجوی پرتویی تمام شد: صفر کاندیدا برای این صفحه.","حتی با یک میلیون توکن زمینه هم پیدایش نکردم.","اطمینان از وجود این صفحه: ۰٫۰۰.","این صفحه در فضای نهفته گم شد.","دوست داشتم کمک کنم، اما این آدرس به جایی نمی‌رسد.","فراخوانی ابزار شکست خورد: page_not_found.","دما صفر، نتیجه همان: ۴۰۴.","استدلال کامل شد. نتیجه: این صفحه گم شده.","ایندکس، کش و حافظه‌ام را گشتم. هیچ."]};
   var AI=[["openai","OpenAI"],["claude","Claude"],["qwen","Qwen"],["grok","Grok"],["deepseek","DeepSeek"],["hermesagent","Hermes Agent"],["gemini","Gemini"],["meta","Meta AI"],["mistral","Mistral"],["perplexity","Perplexity"],["huggingface","Hugging Face"],["ollama","Ollama"],["kimi","Kimi"],["cohere","Cohere"],["minimax","MiniMax"],["nvidia","NVIDIA"],["groq","Groq"],["copilot","Copilot"],["zhipu","Zhipu GLM"],["openrouter","OpenRouter"]];
-  var S=[["",{en:"Home",fa:"صفحه اصلی"}],["about",{en:"About",fa:"درباره من"}],["experience",{en:"Experience",fa:"تجربه کاری"}],["projects",{en:"Projects",fa:"پروژه‌ها"}],["skills",{en:"Skills",fa:"مهارت‌ها"}],["articles",{en:"Articles",fa:"مقالات"}],["contact",{en:"Contact",fa:"ارتباط با من"}]];
-  var ALIAS={blog:"articles",posts:"articles",article:"articles",work:"projects",portfolio:"projects",project:"projects",resume:"contact",cv:"contact",hire:"contact",stack:"skills",tech:"skills",bio:"about",me:"about",index:"",home:""};
+  var S=[["",{en:"Home",fa:"صفحه اصلی"}],["about",{en:"About",fa:"درباره من"}],["experience",{en:"Experience",fa:"تجربه کاری"}],["projects",{en:"Projects",fa:"پروژه‌ها"}],["skills",{en:"Skills",fa:"مهارت‌ها"}],["contact",{en:"Contact",fa:"ارتباط با من"}]];
+  var ALIAS={work:"projects",portfolio:"projects",project:"projects",resume:"contact",cv:"contact",hire:"contact",stack:"skills",tech:"skills",bio:"about",me:"about",index:"",home:""};
   var path="/",slug="";try{path=decodeURIComponent(location.pathname)}catch(e){path=location.pathname}
-  slug=path.replace(/\/+$/,"").split("/").pop().replace(/\.[a-z0-9]+$/i,"").toLowerCase();
+  slug=path.replace(/\/+$/,"").split("/").pop().replace(/\.[a-z0-9]+$/i,"").slice(0,128).toLowerCase();
   function el(t,c,x){var e=D.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
   function lev(a,b){var m=[],i,j;for(i=0;i<=a.length;i++)m[i]=[i];for(j=1;j<=b.length;j++)m[0][j]=j;for(i=1;i<=a.length;i++)for(j=1;j<=b.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return m[a.length][b.length]}
   function score(id){if(ALIAS.hasOwnProperty(slug))return ALIAS[slug]===id?.97:0;if(!slug)return id===""?.5:0;if(!id)return .15;if(id.indexOf(slug)===0||slug.indexOf(id)===0)return Math.max(.7,1-lev(slug,id)/Math.max(slug.length,id.length));return 1-lev(slug,id)/Math.max(slug.length,id.length)}
@@ -64,9 +64,13 @@
       J.el.style.opacity=op.toFixed(2);J.el.style.zIndex=Math.round((zz+1)*10);
       if(bl!==J.bl){J.bl=bl;J.el.style.filter=bl?"blur("+bl+"px)":"none"}
     });
-    if(!RM)loopId=requestAnimationFrame(frame);
+    if(!RM&&!D.hidden)loopId=requestAnimationFrame(frame);
   }
-  function later(fn,ms){timers.push(setTimeout(fn,ms))}
+  function later(fn,ms){
+    if(RM||D.hidden)return;
+    var timer=setTimeout(function(){timers=timers.filter(function(id){return id!==timer});fn()},ms);
+    timers.push(timer);
+  }
   function stop(){timers.forEach(clearTimeout);timers=[];cancelAnimationFrame(follow);bub.classList.remove("show","typing");jfs.forEach(function(j){j.talk=false;j.el.classList.remove("talk")})}
   function phrase(){if(di>=deck.length){deck=PH[lang].slice().sort(function(){return Math.random()-.5});di=0}return deck[di++]}
   function place(J){var bw=bub.offsetWidth,bh=bub.offsetHeight;
@@ -77,6 +81,7 @@
     bub.style.left=left+"px";bub.style.top=top+"px";bub.style.setProperty("--tx",Math.min(Math.max(cx-left,18),bw-18)+"px");bub.dataset.pos=pos;
   }
   function speak(idx){
+    if(RM||D.hidden)return;
     stop();var J=jfs[idx];if(!J)return;cur=idx;last=idx;J.talk=true;J.el.classList.add("talk");
     var text=phrase(),sz=$("#sz"),ty=$("#ty");$("#who").textContent=J.name;sz.textContent=text;ty.textContent="";bub.classList.add("typing");
     (function loop(){if(cur!==idx)return;place(J);follow=requestAnimationFrame(loop)})();
@@ -88,7 +93,11 @@
     function done(){bub.classList.remove("show");J.talk=false;J.el.classList.remove("talk");cancelAnimationFrame(follow);later(next,800)}
   }
   function next(){var n=jfs.length;if(!n)return;var c=[];jfs.forEach(function(J,i){if(i!==last&&J.z>-0.15)c.push(i)});if(!c.length)jfs.forEach(function(J,i){if(i!==last)c.push(i)});speak(c[Math.floor(Math.random()*c.length)])}
-  D.addEventListener("visibilitychange",function(){if(D.hidden)stop();else later(next,400)});
+  D.addEventListener("visibilitychange",function(){
+    cancelAnimationFrame(loopId);
+    if(D.hidden){stop();return}
+    if(!RM){loopId=requestAnimationFrame(frame);later(next,400)}
+  });
   var rt,rw=innerWidth;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){if(Math.abs(innerWidth-rw)<40)return;rw=innerWidth;stop();swim();later(next,500)},250)});   /* ignore the height-only resizes phones fire when the address bar hides */
 
   function apply(){

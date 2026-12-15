@@ -109,12 +109,14 @@ window.SITE = {
   ],
 
   /* Optional sections — empty list = section hidden. */
-  /* Articles. Sorted automatically: newest date first (same date = the order written here).
-     date: "2026" or exact "2026-03-14" for precise ordering.  tags: ids from articleTags above.
+  /* Articles are listed when published is true and there is a body or publication link.
+     Use date only when verified (YYYY or YYYY-MM-DD). Undated articles sort last.
+     Optional: author, category, relatedProjects (project IDs), and tags (articleTags IDs).
      read: number of minutes.  Optional: image + alt, body { en:[paragraphs], fa:[paragraphs] }
      ("## " = heading, "- " lines = list), refs: [{ label, url }]. No body = the description is shown in the modal. */
   articles: [
     {
+      published: false,
       tags: ["rag"],
       date: "2026-10-05",
       read: 9,
@@ -130,6 +132,7 @@ window.SITE = {
       link: "",
     },
     {
+      published: false,
       tags: ["llm", "python", "fastapi"],
       date: "2026-10-26",
       read: 8,
@@ -144,6 +147,7 @@ window.SITE = {
       link: "",
     },
     {
+      published: false,
       tags: ["nlp"],
       date: "2026-08-14",
       read: 7,
@@ -158,6 +162,7 @@ window.SITE = {
       link: "",
     },
     {
+      published: false,
       tags: ["rag", "fastapi", "postgres"],
       date: "2026",
       read: 10,
@@ -172,6 +177,7 @@ window.SITE = {
       link: "",
     },
     {
+      published: false,
       tags: ["ai", "nlp"],
       date: "2026-09-29",
       read: 6,
@@ -186,6 +192,7 @@ window.SITE = {
       link: "",
     },
     {
+      published: false,
       tags: ["apidesign"],
       date: "2026-06-13",
       read: 7,
@@ -200,6 +207,7 @@ window.SITE = {
       link: "",
     },
     {
+      published: false,
       tags: ["backend", "fastapi"],
       date: "2026-05-28",
       read: 6,
@@ -214,6 +222,7 @@ window.SITE = {
       link: "",
     },
     {
+      published: false,
       tags: ["automation", "python"],
       date: "2026-03-11",
       read: 5,
@@ -233,7 +242,7 @@ window.SITE = {
   education: [],
 
   email: "dev1ehsan@gmail.com",
-  cv: "assets/Ehsan_Saberi_Resume.pdf",
+  cv: "assets/pdfs/Ehsan_Saberi_Resume.pdf",
 
   links: [
     { label: "GitHub", icon: "github", url: "https://github.com/ehsadev" },
@@ -357,14 +366,48 @@ window.SITE = {
     { id: "ai", label: { en: "AI / NLP", fa: "هوش مصنوعی / NLP" } },
     { id: "automation", label: { en: "Automation", fa: "اتوماسیون" } },
     { id: "api", label: { en: "API Design", fa: "طراحی API" } },
+
   ],
 
   /* Add a project by copying a block. Keep the existing data structure. */
   projects: [
     {
+      id: "radbarg",
+      categories: ["ai"],
+      title: "Radbarg",
+      image: "assets/projects/radbarg.webp",
+      summary: { en: "AI, RAG, and PDF intelligence.", fa: "هوش مصنوعی، RAG و پردازش هوشمند PDF." },
+      desc: { en: "An independent project exploring AI and retrieval-augmented generation for working with PDF documents.", fa: "پروژه‌ای مستقل برای کار با اسناد PDF با استفاده از هوش مصنوعی و تولید تقویت‌شده با بازیابی." },
+      tags: ["AI", "RAG", "PDF"],
+      github: "https://github.com/ehsadev/Radbarg",
+      demo: "",
+    },
+    {
+      id: "deskflow",
+      categories: ["backend"],
+      title: "DeskFlow",
+      image: "assets/projects/deskflow.webp",
+      summary: { en: "Backend engineering for a multi-tenant SaaS application.", fa: "مهندسی بک‌اند برای یک نرم‌افزار چندمستاجری." },
+      desc: { en: "An independent backend engineering project focused on a multi-tenant software-as-a-service application.", fa: "پروژه‌ای مستقل در زمینه مهندسی بک‌اند با تمرکز بر نرم‌افزار چندمستاجری به‌عنوان سرویس." },
+      tags: ["Backend", "Multi-Tenant", "SaaS"],
+      github: "https://github.com/ehsadev/deskflow",
+      demo: "",
+    },
+    {
+      id: "persianvoice",
+      categories: ["ai"],
+      title: "AVA (PersianVoice)",
+      image: "assets/projects/ava.webp",
+      summary: { en: "Speech recognition and structured AI extraction.", fa: "تشخیص گفتار و استخراج ساختاریافته با هوش مصنوعی." },
+      desc: { en: "An independent project combining speech recognition with structured AI extraction.", fa: "پروژه‌ای مستقل که تشخیص گفتار را با استخراج ساختاریافته با هوش مصنوعی ترکیب می‌کند." },
+      tags: ["Speech Recognition", "AI", "Structured Extraction"],
+      github: "https://github.com/ehsadev/PersianVoice",
+      demo: "",
+    },
+    {
       id: "api-dna",
       categories: ["backend", "api"],
-      image: "assets/projects/api-dna.svg",
+      image: "assets/projects/api-dna.webp",
       title: "API DNA",
       alt: {
         en: "Abstract diagram of connected API nodes",

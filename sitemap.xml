@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ehsansaberi.is-a.dev/</loc><lastmod>2026-11-03</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://ehsansaberi.is-a.dev/</loc><xhtml:link rel="alternate" hreflang="en" href="https://ehsansaberi.is-a.dev/"/><xhtml:link rel="alternate" hreflang="fa" href="https://ehsansaberi.is-a.dev/fa/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://ehsansaberi.is-a.dev/"/></url>
+  <url><loc>https://ehsansaberi.is-a.dev/fa/</loc><xhtml:link rel="alternate" hreflang="en" href="https://ehsansaberi.is-a.dev/"/><xhtml:link rel="alternate" hreflang="fa" href="https://ehsansaberi.is-a.dev/fa/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://ehsansaberi.is-a.dev/"/></url>
 </urlset>

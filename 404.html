@@ -25,10 +25,6 @@
         try {
           var t = localStorage.getItem("theme");
           if (t === "dark" || t === "light") d.dataset.theme = t;
-          if (localStorage.getItem("lang") === "fa") {
-            d.lang = "fa";
-            d.dir = "rtl";
-          }
         } catch (e) {}
       })();
     </script>
@@ -41,7 +37,7 @@
         <a class="brand" href="./" aria-label="Ehsan Saberi"
           ><span class="logo">ES</span><span id="bn">Ehsan Saberi</span></a
         >
-        <button class="ibtn" id="lang" type="button">
+        <button class="ibtn" id="lang" type="button" aria-label="Switch to Persian">
           <svg class="si" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="12" r="9" />
             <path
@@ -49,7 +45,7 @@
             /></svg
           ><span id="lang-l" lang="fa">فا</span>
         </button>
-        <button class="ibtn" id="theme" type="button" aria-pressed="false">
+        <button class="ibtn" id="theme" type="button" aria-pressed="false" aria-label="Dark mode">
           <svg class="si" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="12" r="8" />
             <path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor" />
@@ -58,7 +54,7 @@
       </header>
     </div>
 
-    <section class="sea" id="sea" aria-hidden="true">
+    <div class="sea" id="sea" aria-hidden="true">
       <i class="ray r1"></i><i class="ray r2"></i><i class="ray r3"></i
       ><i class="wave w1"></i><i class="wave w2"></i>
       <div id="pts"></div>
@@ -70,7 +66,7 @@
           ><i class="dots"><u></u><u></u><u></u></i
         ></span>
       </div>
-    </section>
+    </div>
 
     <div class="wrap grow">
       <main>
@@ -112,15 +108,15 @@
         </aside>
       </main>
     </div>
-    <div class="wrap foot mono">
+    <footer class="wrap foot mono">
       <p id="foot">HTTP 404 · Ehsan Saberi</p>
       <p id="tm">
         Logos are trademarks of their respective owners and are shown for
         illustration only.
       </p>
-    </div>
+    </footer>
 
     <script src="assets/js/404-logos.js?v=2" defer></script>
-    <script src="assets/js/404.js?v=2" defer></script>
+    <script src="assets/js/404.js?v=3" defer></script>
   </body>
 </html>

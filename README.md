@@ -3,7 +3,7 @@
 A modern personal portfolio website built to showcase my software engineering experience, projects, skills, and work.
 
 🌐 **Live Website:**  
-https://ehsadev.github.io/portfolio/
+https://ehsansaberi.is-a.dev/
 
 📦 **Repository:**  
 https://github.com/ehsadev/portfolio
@@ -83,3 +83,8 @@ You can clone the repository and start modifying it:
 ```bash
 git clone https://github.com/ehsadev/portfolio.git
 cd portfolio
+```
+
+Serve the repository root with a local static server, for example `python -m http.server 8000`, and open `http://localhost:8000/`. No package install is required. GitHub Pages serves the custom 404 document for missing routes. After editing content or the English HTML shell, run `node scripts/generate-localized.js` and commit both generated HTML pages together.
+
+Edit bilingual content in `assets/js/data.js`. Published articles require verified content or a publication link and `published: true`. Supply a date only when verified. English is served at `/` and Persian at `/fa/`. The language switch links directly between these URLs; the URL determines the language even when a preference was saved previously.

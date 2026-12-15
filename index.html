@@ -6,59 +6,61 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <title>Ehsan Saberi — Backend &amp; AI Engineer</title>
+    <title>Ehsan Saberi — Software Engineer | Backend &amp; AI-Integrated Systems</title>
     <meta
       name="description"
-      content="Ehsan Saberi — Python Backend Engineer specializing in FastAPI, backend systems, and AI-integrated applications."
+      content="Ehsan Saberi is a software engineer focused on Python backend development, API architecture, PostgreSQL, and practical AI integration."
     />
     <meta name="author" content="Ehsan Saberi" />
     <meta name="robots" content="index,follow,max-image-preview:large" />
     <meta name="color-scheme" content="dark light" />
     <meta name="theme-color" content="#f5f7fa" />
     <link rel="canonical" href="https://ehsansaberi.is-a.dev/" />
+    <link rel="alternate" hreflang="en" href="https://ehsansaberi.is-a.dev/" />
+    <link rel="alternate" hreflang="fa" href="https://ehsansaberi.is-a.dev/fa/" />
+    <link rel="alternate" hreflang="x-default" href="https://ehsansaberi.is-a.dev/" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta
       property="og:title"
-      content="Ehsan Saberi — Backend &amp; AI Engineer"
+      content="Ehsan Saberi — Software Engineer | Backend &amp; AI-Integrated Systems"
     />
     <meta
       property="og:description"
-      content="Python Backend Engineer specializing in FastAPI, backend systems, and AI-integrated applications."
+      content="Software engineer focused on Python backend development, API architecture, PostgreSQL, and practical AI integration."
     />
     <meta property="og:url" content="https://ehsansaberi.is-a.dev/" />
     <meta property="og:site_name" content="Ehsan Saberi" />
     <meta
       property="og:image"
-      content="https://ehsansaberi.is-a.dev/assets/images/og-image.jpg"
+      content="https://ehsansaberi.is-a.dev/assets/images/og-image.webp"
     />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Ehsan Saberi — Backend &amp; AI Engineer"
+      content="Ehsan Saberi — Software Engineer | Backend &amp; AI-Integrated Systems"
     />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:locale:alternate" content="fa_IR" />
 
     <!-- Twitter / X / Telegram fallback -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Ehsan Saberi — Backend &amp; AI Engineer"
+      content="Ehsan Saberi — Software Engineer | Backend &amp; AI-Integrated Systems"
     />
     <meta
       name="twitter:description"
-      content="Python Backend Engineer specializing in FastAPI, backend systems, and AI-integrated applications."
+      content="Software engineer focused on Python backend development, API architecture, PostgreSQL, and practical AI integration."
     />
     <meta
       name="twitter:image"
-      content="https://ehsansaberi.is-a.dev/assets/og-image.jpg"
+      content="https://ehsansaberi.is-a.dev/assets/images/og-image.webp"
     />
     <meta
       name="twitter:image:alt"
-      content="Ehsan Saberi — Backend &amp; AI Engineer"
+      content="Ehsan Saberi — Software Engineer | Backend &amp; AI-Integrated Systems"
     />
     <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png" />
@@ -87,14 +89,9 @@
     <script>
       (function () {
         var d = document.documentElement;
-        d.classList.add("js");
         try {
           var t = localStorage.getItem("theme");
           if (t === "dark" || t === "light") d.dataset.theme = t;
-          if (localStorage.getItem("lang") === "fa") {
-            d.lang = "fa";
-            d.dir = "rtl";
-          }
         } catch (e) {}
       })();
     </script>
@@ -108,10 +105,10 @@
             "@id": "https://ehsansaberi.is-a.dev/#person",
             "name": "Ehsan Saberi",
             "alternateName": "احسان صابری",
-            "jobTitle": "Backend & AI Engineer",
-            "description": "Python Backend Engineer specializing in FastAPI, backend systems, and AI-integrated applications.",
+            "jobTitle": "Software Engineer — Backend & AI-Integrated Systems",
+            "description": "Software engineer focused on Python backend development, API architecture, PostgreSQL, and practical AI integration.",
             "url": "https://ehsansaberi.is-a.dev/",
-            "image": "https://ehsansaberi.is-a.dev/assets/photo.webp",
+            "image": "https://ehsansaberi.is-a.dev/assets/images/photo.webp",
             "sameAs": [
               "https://github.com/ehsadev",
               "https://linkedin.com/in/ehsansaberi",
@@ -120,7 +117,9 @@
             "knowsAbout": [
               "Python",
               "FastAPI",
+              "Django",
               "PostgreSQL",
+              "Backend architecture",
               "REST API design",
               "LLM integration",
               "RAG",
@@ -135,6 +134,14 @@
             "name": "Ehsan Saberi",
             "inLanguage": ["en", "fa"],
             "publisher": { "@id": "https://ehsansaberi.is-a.dev/#person" }
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://ehsansaberi.is-a.dev/#profile",
+            "url": "https://ehsansaberi.is-a.dev/",
+            "isPartOf": { "@id": "https://ehsansaberi.is-a.dev/#website" },
+            "mainEntity": { "@id": "https://ehsansaberi.is-a.dev/#person" },
+            "inLanguage": "en"
           }
         ]
       }
@@ -153,10 +160,11 @@
         <nav id="site-nav" aria-label="Main">
           <ul class="nav" id="menu"></ul>
         </nav>
-        <button
+        <a
           class="ibtn"
           id="lang-btn"
-          type="button"
+          href="/fa/"
+          hreflang="fa"
           aria-label="Switch language"
         >
           <svg class="si" viewBox="0 0 24 24" aria-hidden="true">
@@ -165,7 +173,7 @@
               d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"
             /></svg
           ><span id="lang-lbl" lang="fa">فا</span>
-        </button>
+        </a>
         <button
           class="ibtn"
           id="theme-btn"
@@ -197,7 +205,7 @@
       <ul id="mmenu"></ul>
     </nav>
 
-    <main id="main">
+    <main id="main" tabindex="-1">
       <section class="wrap hero" id="top">
         <div class="hero-in">
           <span class="eyebrow mono"
@@ -221,7 +229,7 @@
             <a
               class="btn"
               id="cv-btn"
-              href="assets/Ehsan_Saberi_Resume.pdf"
+              href="assets/pdfs/Ehsan_Saberi_Resume.pdf"
               download
               ><span data-i18n="cvBtn">Download résumé</span></a
             >
@@ -231,7 +239,7 @@
           </div>
           <div class="soc" id="soc"></div>
         </div>
-        <div class="stage" aria-hidden="false">
+        <div class="stage cut">
           <svg class="net" id="net" aria-hidden="true" focusable="false"></svg>
           <div class="core" aria-hidden="true">
             <i class="orbit o1"><b class="sat"></b></i
@@ -243,24 +251,17 @@
               id="photo"
               src="assets/images/photo-cutout.webp"
               alt="Ehsan Saberi"
-              width="480"
-              height="600"
+              width="832"
+              height="892"
               fetchpriority="high"
               decoding="async"
-              onerror="this.hidden = true"
             />
           </div>
           <div id="chips" aria-hidden="true"></div>
         </div>
       </section>
       <div class="wrap" id="sections">
-        <noscript
-          ><p>
-            Ehsan Saberi — Software Engineer (Backend &amp; AI-Integrated
-            Systems). Python, FastAPI, PostgreSQL, LLM, RAG, NLP. Please enable
-            JavaScript to see projects, articles and contact options.
-          </p></noscript
-        >
+        <section class="sec" id="about"><h2>About</h2><p>I&#39;m a software engineer focused on backend development with Python, FastAPI, and PostgreSQL. I value clear API contracts, practical architecture, data integrity, and code that remains testable and easy to evolve.</p><p>I&#39;m especially interested in the intersection of backend engineering and AI: processing pipelines that extract, analyse, and summarise information, and integrations that turn model outputs into useful product features.</p></section><section class="sec" id="experience"><h2>Experience</h2><article><h3>Software Engineer — API DNA</h3><ul><li>Contributed to an intelligent API transformation layer that decouples applications from external provider contracts, reducing the need to change application code when switching providers.</li><li>Worked with NLP- and LLM-assisted field matching to identify semantic similarities between API schemas and support mapping suggestions across differently structured APIs.</li><li>Contributed to feature development, quality assurance, debugging, and improving the reliability of the core transformation engine.</li></ul></article><article><h3>Software Engineer — ZandAva</h3><ul><li>Worked on AI-powered workflows for processing and analysing voice and music submissions to support a more structured, data-driven talent discovery process.</li><li>Contributed to classification and scoring workflows designed to help filter submissions and identify promising candidates.</li><li>Helped integrate structured AI results into the backend workflow so that model outputs could support downstream application logic.</li></ul></article><article><h3>Software Engineer — Coinora</h3><ul><li>Worked on a content-processing pipeline for Bitcoin-related news and video, turning unstructured material into more useful information for analysis.</li><li>Used AI-assisted summarisation and keyword extraction to make market-related content easier to review and process.</li><li>Helped structure the processing workflow so collected content could be prepared for subsequent analysis.</li></ul></article></section><section class="sec" id="projects"><h2>Projects</h2><article><h3>Radbarg</h3><p>AI, RAG, and PDF intelligence.</p><p>An independent project exploring AI and retrieval-augmented generation for working with PDF documents.</p><a href="https://github.com/ehsadev/Radbarg">Code</a></article><article><h3>DeskFlow</h3><p>Backend engineering for a multi-tenant SaaS application.</p><p>An independent backend engineering project focused on a multi-tenant software-as-a-service application.</p><a href="https://github.com/ehsadev/deskflow">Code</a></article><article><h3>AVA (PersianVoice)</h3><p>Speech recognition and structured AI extraction.</p><p>An independent project combining speech recognition with structured AI extraction.</p><a href="https://github.com/ehsadev/PersianVoice">Code</a></article><article><h3>API DNA</h3><p>An API transformation and customization platform.</p><p>API DNA helps applications work with different API providers through a transformation layer. My contribution included feature development, QA, and debugging.</p><ul><li>Contributed to a transformation layer that maps request and response structures between an application and external API providers.</li><li>Worked on semantic field matching with LLM assistance to identify similarities between differently structured API schemas and suggest mappings.</li><li>Contributed to request and response transformation workflows to help isolate application logic from provider-specific differences.</li><li>Supported quality assurance and debugging to improve the reliability of the transformation workflow.</li></ul></article><article><h3>ZandAva</h3><p>AI-assisted voice and music analysis for talent discovery.</p><p>ZandAva uses AI-assisted workflows to process and analyse voice and music submissions, helping make talent discovery more structured.</p><ul><li>Worked on audio-processing workflows that prepare voice and music submissions for further analysis.</li><li>Contributed to AI-assisted scoring and classification workflows for evaluating submissions against defined criteria.</li><li>Helped connect structured AI results with backend data and application workflows.</li><li>Supported a more scalable pre-screening process by using automated analysis to help prioritise submissions.</li></ul></article><article><h3>Coinora</h3><p>Turning Bitcoin-related news and video content into structured information.</p><p>Coinora processes Bitcoin-related news and video content with AI-assisted text extraction, summarisation, and keyword analysis to make information more useful for downstream analysis.</p><ul><li>Worked on ingesting Bitcoin-related news and video content and preparing extracted text for further processing.</li><li>Used LLM-assisted summarisation and keyword extraction to turn unstructured market commentary into more structured information.</li><li>Explored entity and keyword analysis to make market-related content easier to search, filter, and review.</li><li>Helped organise content-processing workflows to prepare collected information for subsequent analysis.</li></ul></article></section><section class="sec" id="skills"><h2>Skills</h2><section><h3>Backend</h3><ul><li>Python</li><li>FastAPI</li><li>Django</li><li>REST API Design</li><li>Dependency Injection</li><li>Pydantic &amp; Data Validation</li><li>JWT &amp; Authentication</li><li>Modular Architecture</li></ul></section><section><h3>Databases</h3><ul><li>PostgreSQL</li><li>SQL</li><li>Database Modelling</li><li>Query Optimisation</li><li>Redis</li></ul></section><section><h3>AI &amp; NLP</h3><ul><li>LLM API Integration</li><li>Structured Outputs</li><li>Prompt Engineering</li><li>RAG (Retrieval-Augmented Generation)</li><li>NLP Pipelines</li><li>Text Summarisation</li><li>Keyword &amp; Entity Extraction</li><li>Speech-to-Text Integration</li></ul></section><section><h3>Async &amp; Messaging</h3><ul><li>asyncio</li><li>Celery</li><li>RabbitMQ</li><li>Background Workers</li><li>Idempotent Task Design</li></ul></section><section><h3>Infrastructure</h3><ul><li>Docker</li><li>Linux</li><li>Git</li><li>Nginx</li><li>CI/CD Concepts</li></ul></section><section><h3>Frontend (Complementary)</h3><ul><li>JavaScript</li><li>TypeScript</li><li>Node.js</li><li>Next.js</li><li>React</li></ul></section></section><section class="sec" id="contact"><h2>Contact</h2><p>Have a project in mind, want to collaborate, or simply have a question? Email is the best way to reach me.</p><p><a href="mailto:dev1ehsan@gmail.com">dev1ehsan@gmail.com</a> · <a href="https://github.com/ehsadev">GitHub</a> · <a href="https://wa.me/dev_ehsan">WhatsApp</a> · <a href="https://linkedin.com/in/ehsansaberi">LinkedIn</a> · <a href="https://t.me/devbyehsan">Telegram</a></p></section>
       </div>
     </main>
     <footer id="foot"></footer>
@@ -275,8 +276,8 @@
       ><svg class="si" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 19V5M6 11l6-6 6 6" /></svg
     ></a>
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="assets/js/data.js?v=17" defer></script>
-    <script src="assets/js/app.js?v=17" defer></script>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="assets/js/data.js?v=18" defer></script>
+    <script src="assets/js/app.js?v=18" defer></script>
   </body>
 </html>

@@ -1077,6 +1077,12 @@ html[lang="fa"] .cat {
   color: var(--a);
   font-weight: 500;
 }
+.project-source {
+  position: relative;
+  z-index: 1;
+  margin-inline-start: 12px;
+  min-height: 24px;
+}
 .tags {
   display: flex;
   flex-wrap: wrap;
@@ -1590,7 +1596,8 @@ dialog::backdrop {
     opacity 0.3s,
     transform 0.3s;
 }
-.totop.show {
+.totop.show,
+.totop:focus-visible {
   opacity: 1;
   transform: none;
   pointer-events: auto;
@@ -1604,30 +1611,34 @@ dialog::backdrop {
     border-color 0.25s;
   transition-delay: var(--d, 0s);
 }
-.js .rv.in {
+.js .rv.in,
+.js .rv:focus-within {
   opacity: 1;
   transform: none;
 }
+html:not(.js) :is(#site-nav, #theme-btn, #menu-btn, #top-btn) {
+  display: none;
+}
 .js .hero-in > * {
-  animation: up 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: up 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 .hero-in > :nth-child(2) {
-  animation-delay: 0.08s;
+  animation-delay: 0.04s;
 }
 .hero-in > :nth-child(3) {
-  animation-delay: 0.16s;
+  animation-delay: 0.08s;
 }
 .hero-in > :nth-child(4) {
-  animation-delay: 0.24s;
+  animation-delay: 0.12s;
 }
 .hero-in > :nth-child(5) {
-  animation-delay: 0.32s;
+  animation-delay: 0.16s;
 }
 .hero-in > :nth-child(6) {
-  animation-delay: 0.4s;
+  animation-delay: 0.2s;
 }
 .hero-in > :nth-child(7) {
-  animation-delay: 0.48s;
+  animation-delay: 0.24s;
 }
 @keyframes up {
   from {
